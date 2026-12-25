@@ -1,0 +1,295 @@
+images/bg.png
+size: 1024,1024
+filter: Linear,Linear
+repeat: none
+pma: false
+bg
+bounds: 0,0,1024,1024
+
+images/bush_L.png
+size: 422,802
+filter: Linear,Linear
+repeat: none
+pma: false
+bush_L
+bounds: 0,0,422,802
+
+images/bush_R.png
+size: 414,873
+filter: Linear,Linear
+repeat: none
+pma: false
+bush_R
+bounds: 0,0,414,873
+
+images/neck.png
+size: 437,287
+filter: Linear,Linear
+repeat: none
+pma: false
+neck
+bounds: 0,0,437,287
+
+images/pants.png
+size: 512,223
+filter: Linear,Linear
+repeat: none
+pma: false
+pants
+bounds: 0,0,512,223
+
+images/cord_L.png
+size: 27,124
+filter: Linear,Linear
+repeat: none
+pma: false
+cord_L
+bounds: 0,0,27,124
+
+images/cord_R.png
+size: 43,119
+filter: Linear,Linear
+repeat: none
+pma: false
+cord_R
+bounds: 0,0,43,119
+
+images/arm_L_upper.png
+size: 212,351
+filter: Linear,Linear
+repeat: none
+pma: false
+arm_L_upper
+bounds: 0,0,212,351
+
+images/arm_L_fore_hand.png
+size: 224,403
+filter: Linear,Linear
+repeat: none
+pma: false
+arm_L_fore_hand
+bounds: 0,0,224,403
+
+images/torso.png
+size: 497,638
+filter: Linear,Linear
+repeat: none
+pma: false
+torso
+bounds: 0,0,497,638
+
+images/sleeve_L.png
+size: 188,301
+filter: Linear,Linear
+repeat: none
+pma: false
+sleeve_L
+bounds: 0,0,188,301
+
+images/sleeve_R_inner.png
+size: 138,226
+filter: Linear,Linear
+repeat: none
+pma: false
+sleeve_R_inner
+bounds: 0,0,138,226
+
+images/arm_R_upper.png
+size: 191,195
+filter: Linear,Linear
+repeat: none
+pma: false
+arm_R_upper
+bounds: 0,0,191,195
+
+images/sleeve_R.png
+size: 171,270
+filter: Linear,Linear
+repeat: none
+pma: false
+sleeve_R
+bounds: 0,0,171,270
+
+images/forearm_R_fist.png
+size: 349,362
+filter: Linear,Linear
+repeat: none
+pma: false
+forearm_R_fist
+bounds: 0,0,349,362
+
+images/forearm_R_curl.png
+size: 364,399
+filter: Linear,Linear
+repeat: none
+pma: false
+forearm_R_curl
+bounds: 0,0,364,399
+
+images/forearm_R_half.png
+size: 358,419
+filter: Linear,Linear
+repeat: none
+pma: false
+forearm_R_half
+bounds: 0,0,358,419
+
+images/forearm_R_open.png
+size: 344,448
+filter: Linear,Linear
+repeat: none
+pma: false
+forearm_R_open
+bounds: 0,0,344,448
+
+images/ear_L.png
+size: 38,66
+filter: Linear,Linear
+repeat: none
+pma: false
+ear_L
+bounds: 0,0,38,66
+
+images/ear_R.png
+size: 37,79
+filter: Linear,Linear
+repeat: none
+pma: false
+ear_R
+bounds: 0,0,37,79
+
+images/face.png
+size: 168,230
+filter: Linear,Linear
+repeat: none
+pma: false
+face
+bounds: 0,0,168,230
+
+images/beard.png
+size: 163,125
+filter: Linear,Linear
+repeat: none
+pma: false
+beard
+bounds: 0,0,163,125
+
+images/eye_L_white.png
+size: 36,31
+filter: Linear,Linear
+repeat: none
+pma: false
+eye_L_white
+bounds: 0,0,36,31
+
+images/eye_L_iris.png
+size: 14,18
+filter: Linear,Linear
+repeat: none
+pma: false
+eye_L_iris
+bounds: 0,0,14,18
+
+images/eye_L_lid.png
+size: 39,25
+filter: Linear,Linear
+repeat: none
+pma: false
+eye_L_lid
+bounds: 0,0,39,25
+
+images/m_blinkA.png
+size: 46,39
+filter: Linear,Linear
+repeat: none
+pma: false
+m_blinkA
+bounds: 0,0,46,39
+
+images/lash_L.png
+size: 35,14
+filter: Linear,Linear
+repeat: none
+pma: false
+lash_L
+bounds: 0,0,35,14
+
+images/eye_R_white.png
+size: 39,30
+filter: Linear,Linear
+repeat: none
+pma: false
+eye_R_white
+bounds: 0,0,39,30
+
+images/eye_R_iris.png
+size: 15,18
+filter: Linear,Linear
+repeat: none
+pma: false
+eye_R_iris
+bounds: 0,0,15,18
+
+images/eye_R_lid.png
+size: 43,27
+filter: Linear,Linear
+repeat: none
+pma: false
+eye_R_lid
+bounds: 0,0,43,27
+
+images/m_blinkB.png
+size: 49,39
+filter: Linear,Linear
+repeat: none
+pma: false
+m_blinkB
+bounds: 0,0,49,39
+
+images/lash_R.png
+size: 38,12
+filter: Linear,Linear
+repeat: none
+pma: false
+lash_R
+bounds: 0,0,38,12
+
+images/brow_L.png
+size: 57,36
+filter: Linear,Linear
+repeat: none
+pma: false
+brow_L
+bounds: 0,0,57,36
+
+images/brow_R.png
+size: 57,33
+filter: Linear,Linear
+repeat: none
+pma: false
+brow_R
+bounds: 0,0,57,33
+
+images/nose.png
+size: 39,30
+filter: Linear,Linear
+repeat: none
+pma: false
+nose
+bounds: 0,0,39,30
+
+images/mouth.png
+size: 72,24
+filter: Linear,Linear
+repeat: none
+pma: false
+mouth
+bounds: 0,0,72,24
+
+images/hair.png
+size: 176,165
+filter: Linear,Linear
+repeat: none
+pma: false
+hair
+bounds: 0,0,176,165

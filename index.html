@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>點他一下</title>
+<meta property="og:title" content="點他一下"><meta property="og:description" content="Spine 角色動畫,點角色會有反應">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tackcrypto1031.github.io/spine-belly-tap/">
+<meta property="og:image" content="https://tackcrypto1031.github.io/spine-belly-tap/preview.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}html,body{min-height:100%;margin:0}
+body{min-height:100dvh;background:#1c1f24;color:#e9ecef;font:15px/1.5 "Microsoft JhengHei",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:14px}
+canvas{width:min(94vw,calc(100dvh - 150px));aspect-ratio:1;border-radius:10px;touch-action:manipulation;display:block}
+.bar{display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:center}
+label{display:flex;gap:9px;align-items:center}input{width:130px;accent-color:#e9ecef}output{min-width:3.2em;font-variant-numeric:tabular-nums}
+#hint{margin:0;font-size:18px}#msg{position:fixed;top:45%}
+</style></head><body>
+<div id="msg">載入中…</div><p id="hint">點他一下</p><canvas id="c" role="img" aria-label="揮手的角色,點擊會彈一下" width="1024" height="1024"></canvas>
+<div class="bar"><label>彈跳幅度<input id="amp" type="range" min="50" max="120" step="10" value="100"><output id="o1">100%</output></label>
+<label>播放速度<input id="spd" type="range" min="20" max="100" step="10" value="100"><output id="o2">100%</output></label></div>
+<script src="vendor/spine-webgl/spine-webgl.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),cv=$("#c"),msg=$("#msg");
+const fail=e=>{msg.textContent="載入失敗:"+(e&&e.message||e);console.error(e)};
+addEventListener("error",e=>fail(e.error||e.message));addEventListener("unhandledrejection",e=>fail(e.reason));
+let anim="tap_fast",amp=1,speed=1,sk,st,taps=0;
+const ctx=new spine.ManagedWebGLRenderingContext(cv,{alpha:false}),am=new spine.AssetManager(ctx,"assets/"),r=new spine.SceneRenderer(cv,ctx);
+am.loadText("skeleton.json");am.loadTextureAtlas("skeleton.atlas");
+const time=new spine.TimeKeeper(),SKIP=new Set(["bg","bush_L","bush_R"]);
+function hit(e){ // 點到人物的網格才算,背景和樹叢不算
+  const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*1024-512,y=512-(e.clientY-b.top)/b.height*1024;
+  for(const s of sk.slots){if(SKIP.has(s.data.name))continue;const a=s.appliedPose.attachment;if(!(a instanceof spine.MeshAttachment))continue;
+    const v=new Float32Array(a.worldVerticesLength);a.computeWorldVertices(sk,s,0,v.length,v,0,2);const t=a.triangles;
+    for(let i=0;i<t.length;i+=3){const p=t[i]*2,q=t[i+1]*2,w=t[i+2]*2,
+      f=(m,n)=>(v[n]-v[m])*(y-v[m+1])-(v[n+1]-v[m+1])*(x-v[m]),d=f(p,q),g=f(q,w),h=f(w,p);
+      if((d>=0&&g>=0&&h>=0)||(d<=0&&g<=0&&h<=0))return true}}
+  return false}
+function tap(){const e=st.setAnimation(1,anim,false);e.additive=true;e.mixDuration=.15;e.alpha=amp;taps++}
+cv.addEventListener("pointerdown",e=>{if(sk&&hit(e))tap()});
+cv.addEventListener("pointermove",e=>{if(sk&&e.pointerType==="mouse")cv.style.cursor=hit(e)?"pointer":"default"});
+$("#amp").oninput=e=>{amp=e.target.value/100;$("#o1").textContent=e.target.value+"%"};
+$("#spd").oninput=e=>{speed=e.target.value/100;$("#o2").textContent=e.target.value+"%"};
+function step(dt){st.update(dt);st.apply(sk);sk.updateWorldTransform(spine.Physics.update);
+  const g=ctx.gl;g.clearColor(240/255,240/255,238/255,1);g.clear(g.COLOR_BUFFER_BIT);r.begin();r.drawSkeleton(sk);r.end()}
+function loop(){time.update();step(Math.min(time.delta,.1)*speed);requestAnimationFrame(loop)}
+(function load(){if(am.hasErrors())return fail(JSON.stringify(am.getErrors()).slice(0,300));if(!am.isLoadingComplete())return requestAnimationFrame(load);
+  const d=new spine.SkeletonJson(new spine.AtlasAttachmentLoader(am.require("skeleton.atlas"))).readSkeletonData(am.require("skeleton.json"));
+  sk=new spine.Skeleton(d);st=new spine.AnimationState(new spine.AnimationStateData(d));st.setAnimation(0,"idle",true);
+  r.camera.setViewport(1024,1024);r.camera.position.set(0,0,0);msg.remove();window.T={get taps(){return taps}};loop()})();
+</script></body></html>
